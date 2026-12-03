@@ -1,0 +1,16 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+pydantic-settings
+python-dotenv
+httpx
+requests
+beautifulsoup4
+lxml
+streamlit
+pandas
+openpyxl
+python-multipart
+google-auth-oauthlib
+google-api-python-client
+
