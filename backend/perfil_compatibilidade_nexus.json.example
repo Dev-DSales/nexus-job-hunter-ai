@@ -1,0 +1,59 @@
+{
+  "perfil": "Job Applicant",
+  "idioma_ingles": "",
+  "visto_h2a": {
+    "patrocinio_do_empregador_necessario": false,
+    "aceita_contrato_sazonal_ate_10_meses": false
+  },
+  "salario_minimo_usd_hora": 15.0,
+  "experiencia": {
+    "agricola_meses": 0,
+    "total_aproximado_anos": 0,
+    "areas": []
+  },
+  "formacao": [],
+  "habilitacao": {
+    "categoria_b_brasil": false,
+    "cdl_eua_confirmada": false
+  },
+  "certificacoes": {
+    "ativas_confirmadas": [],
+    "cursos_anteriores_nao_vigentes": []
+  },
+  "condicoes_de_trabalho": {
+    "aceita_trabalho_ao_ar_livre": false,
+    "aceita_levantar_ate_23kg": false,
+    "aceita_movimentos_repetitivos": false,
+    "aceita_alojamento_do_empregador": false,
+    "experiencia_com_trator_ou_skid_steer": false,
+    "aceita_treinamento_para_operar_maquinas": false,
+    "limite_levantamento_kg": 0,
+    "aceita_flexao_repetitiva": false,
+    "aceita_exposicao_calor_frio": false,
+    "aceita_empurrar_puxar": false
+  },
+  "nota": "Edite este arquivo de exemplo localmente. Nao inclua dados pessoais no repositorio publico.",
+  "preferencia_jornada_mensal": {
+    "minimo_horas": 0,
+    "maximo_horas": 0,
+    "aceita_fora_da_faixa": false
+  },
+  "regras_de_candidatura": {
+    "treinamento_deve_constar_na_oferta": true,
+    "aceita_obter_habilitacao_apos_contratacao": false,
+    "prazo_minimo_habilitacao_dias": 0,
+    "prazo_preferido_habilitacao_dias": 0
+  },
+  "politica_envio_automatico": {
+    "contatar_empregador_para_esclarecer_pendencias": false,
+    "enviar_curriculo_e_carta_apos_resposta_compativel": false,
+    "exigir_prioridade_v7": true,
+    "piso_oferta_usd_hora": 15.0,
+    "exigir_treinamento_na_oferta": true,
+    "prazo_minimo_habilitacao_dias": 0,
+    "prazo_preferido_habilitacao_dias": 0,
+    "notificar_se_resposta_nao_atender_criterios": true
+  },
+  "email_envio": ""
+}
+
