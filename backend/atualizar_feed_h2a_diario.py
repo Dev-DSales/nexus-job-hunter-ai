@@ -103,4 +103,3 @@ if __name__ == "__main__":
     except Exception as erro:
         print("ERRO - feed atual preservado:", type(erro).__name__, str(erro))
         raise SystemExit(1)
-

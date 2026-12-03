@@ -6,11 +6,11 @@ habilitacao. Casos ambiguos ficam para revisao. Consulta somente threads Nexus.
 """
 from __future__ import annotations
 
+import os
 import argparse
 import base64
 import html
 import json
-import os
 import re
 import sys
 from email.message import EmailMessage
@@ -32,11 +32,12 @@ TOKEN = BACKEND / "token.json"
 CONTACT_STATE = BACKEND / "nexus_contatos_auto.json"
 STATE = BACKEND / "nexus_candidaturas_processadas.json"
 PAUSE_FLAG = ROOT / "AGENT_DISABLED.flag"
-EXPECTED_ACCOUNT = os.environ.get("NEXUS_GMAIL_ACCOUNT", "")
-RESUME = Path(os.environ.get("NEXUS_RESUME_PATH", BACKEND / "documents" / "resume_english.pdf"))
-LETTER = Path(os.environ.get("NEXUS_RECOMMENDATION_LETTER_PATH", BACKEND / "documents" / "recommendation_letter.pdf"))
+EXPECTED_ACCOUNT = os.environ.get("NEXUS_GMAIL_ACCOUNT", "").strip().lower()
+RESUME = Path(os.environ.get("NEXUS_RESUME_PATH", ROOT / "documentos" / "resume_english.pdf"))
+LETTER = Path(os.environ.get("NEXUS_RECOMMENDATION_LETTER_PATH", ROOT / "documentos" / "recommendation_letter.pdf"))
 
 BASELINE = []
+
 
 def importar(nome: str, caminho: Path):
     import importlib.util
@@ -179,7 +180,7 @@ def classificar_resposta(texto: str, vaga: dict, analise_v7: dict, perfil_vaga: 
     if pendencias_fisicas:
         motivos.append("Ha pendencia fisica ou operacional que requer revisao humana: " + "; ".join(pendencias_fisicas))
 
-    # Some postings have explicit hourly production quotas. Do not infer
+    # The Fritchman posting has explicit hourly production quotas. Do not infer
     # acceptance from a generic invitation to apply; require a human check.
     if str(vaga.get("caseNumber", "")) == "JO-A-300-26336-400761":
         motivos.append("A vaga inclui metas de producao por hora; verificar compatibilidade antes de candidatar.")
@@ -382,4 +383,3 @@ if __name__ == "__main__":
     except Exception as erro:
         print(f"ERRO: {type(erro).__name__}: {erro}", file=sys.stderr)
         raise SystemExit(1)
-

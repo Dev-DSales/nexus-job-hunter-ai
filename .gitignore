@@ -1,45 +1,30 @@
-# Local Python environment and generated files
 .venv/
 venv/
 __pycache__/
 *.py[cod]
-
-# Gmail OAuth credentials and tokens
-credentials.json
-token.json
-**/credentials.json
-**/token.json
-
-# Local candidate settings and personal documents
 .env
 .env.*
 !.env.example
+**/credentials.json
+**/token.json
 backend/perfil_compatibilidade_nexus.json
 backend/documents/
+documentos/
 documents/
 *.pdf
-
-# Private job feed snapshots, databases, run state, contact history and logs
-backend/data/*
-!backend/data/.gitkeep
 *.db
 *.sqlite
 *.sqlite3
 *.zip
 backups/
 logs/
-*contatos*.json
-*respostas*.json
-*candidaturas*.json
-*notificadas*.json
-*execucao*.json
-*.lock
-*.tmp
+output/
+backend/data/*
+!backend/data/.gitkeep
+backend/nexus_*.json
+backend/h2b_*.json
+backend/respostas_*.json
+backend/*contatos*.json
 AGENT_DISABLED.flag
-
-# Personal machine exports and generated reports
-CONTINUIDADE*.txt
-inventario*.txt
-fila_contato_*.txt
-NEXUS_JOB_HUNTER_BACKUP*.zip
-
+*.log
+*.tmp

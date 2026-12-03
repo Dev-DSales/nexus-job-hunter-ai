@@ -1,10 +1,10 @@
 """Consulta conversas recentes do Nexus e avisa o candidato sobre respostas novas."""
 from __future__ import annotations
 
+import os
 import base64
 import html
 import json
-import os
 import re
 from email.message import EmailMessage
 from pathlib import Path
@@ -14,14 +14,14 @@ from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 
 
-ROOT = Path(os.environ.get("NEXUS_ROOT", Path(__file__).resolve().parents[1]))
-BACKEND = ROOT / "backend"
-PAUSE_FLAG = ROOT / "AGENT_DISABLED.flag"
+BACKEND = Path(os.environ.get("NEXUS_ROOT", Path(__file__).resolve().parents[1])) / "backend"
+PAUSE_FLAG = Path(os.environ.get("NEXUS_ROOT", Path(__file__).resolve().parents[1])) / "AGENT_DISABLED.flag"
 TOKEN = BACKEND / "token.json"
 ESTADO = BACKEND / "respostas_nexus_notificadas.json"
 CONTATOS_AUTO = BACKEND / "nexus_contatos_auto.json"
-CONTA_ESPERADA = os.environ.get("NEXUS_GMAIL_ACCOUNT", "")
+CONTA_ESPERADA = os.environ.get("NEXUS_GMAIL_ACCOUNT", "").strip().lower()
 CONTATOS = []
+
 
 def cabecalho(mensagem: dict, nome: str) -> str:
     for item in mensagem.get("payload", {}).get("headers", []):
@@ -153,4 +153,3 @@ def principal() -> int:
 
 if __name__ == "__main__":
     principal()
-

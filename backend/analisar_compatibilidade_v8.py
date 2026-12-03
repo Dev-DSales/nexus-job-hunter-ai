@@ -15,9 +15,9 @@ import zipfile
 from pathlib import Path
 from typing import Any
 
-CASE_PASSO_54 = ""
-ROOT = Path(os.environ.get("NEXUS_ROOT", str(Path(__file__).resolve().parents[1])))
-FEED = ROOT / "backend" / "data" / "jo_latest.zip"
+CASE_PASSO_54 = "JO-A-300-26335-395944"
+ROOT = Path(os.environ.get("NEXUS_ROOT", Path(__file__).resolve().parents[1]))
+FEED = ROOT / "backend" / "data" / "jo_2026-12-02.zip"
 
 CDL_REQUIRED = (
     "class a cdl", "class b cdl", "cdl required", "commercial driver's license",
@@ -412,7 +412,6 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
 
 
 

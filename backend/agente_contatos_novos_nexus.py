@@ -6,11 +6,11 @@ Banco principal e analisador salarial V7 sao apenas lidos.
 """
 from __future__ import annotations
 
+import os
 import argparse
 import base64
 import importlib.util
 import json
-import os
 import re
 import sys
 import tempfile
@@ -34,8 +34,8 @@ V7_PATH = BACKEND / "analisar_salarios_v7.py"
 TOKEN = BACKEND / "token.json"
 STATE = BACKEND / "nexus_contatos_auto.json"
 PAUSE_FLAG = ROOT / "AGENT_DISABLED.flag"
-EXPECTED_ACCOUNT = os.environ.get("NEXUS_GMAIL_ACCOUNT", "")
-RESUME = Path(os.environ.get("NEXUS_RESUME_PATH", BACKEND / "documents" / "resume_english.pdf"))
+EXPECTED_ACCOUNT = os.environ.get("NEXUS_GMAIL_ACCOUNT", "").strip().lower()
+RESUME = Path(os.environ.get("NEXUS_RESUME_PATH", ROOT / "documentos" / "resume_english.pdf"))
 
 # Consultas enviadas manualmente nesta etapa. Mantem os processos deduplicados
 # antes da primeira execucao do modo --enviar.
@@ -224,7 +224,7 @@ def montar_email(grupo: dict) -> EmailMessage:
         "I am interested in these seasonal H-2A openings:",
         *linhas,
         "",
-        "I have about 14 years of experience in technical field work, operations, logistics, and team support, but no direct farm-work experience. Would this related background be considered for roles listing up to one month of experience? The postings mention training; could you confirm whether it is paid and how long it lasts?",
+        "I have about 14 years of experience across technical field work, including project-based electrical installation, maintenance and repair, fiber-optic infrastructure, operations, logistics, and team support. I do not have direct farm-work experience. Would this related background be considered for roles listing up to one month of experience? The postings mention training; could you confirm whether it is paid and how long it lasts?",
         "",
         "I am applying from Brazil and require employer H-2A sponsorship. Can you consider an international applicant for these openings? Please confirm the current hourly wage and expected weekly schedule.",
     ]
@@ -364,4 +364,3 @@ if __name__ == "__main__":
     except Exception as erro:
         print(f"ERRO: {type(erro).__name__}: {erro}", file=sys.stderr)
         raise SystemExit(1)
-

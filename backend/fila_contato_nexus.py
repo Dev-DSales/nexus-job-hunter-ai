@@ -5,10 +5,10 @@ Nao acessa banco de dados, Gmail, credenciais, anexos nem envia mensagens.
 """
 from __future__ import annotations
 
+import os
 import argparse
 import importlib.util
 import json
-import os
 import sys
 from collections import Counter
 from pathlib import Path
@@ -161,4 +161,3 @@ if __name__ == "__main__":
     except Exception as erro:
         print(f"ERRO: {erro}", file=sys.stderr)
         raise SystemExit(1)
-

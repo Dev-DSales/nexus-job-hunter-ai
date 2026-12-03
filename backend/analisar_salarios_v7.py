@@ -1,6 +1,6 @@
+import os
 import re
 import json
-import os
 import zipfile
 from pathlib import Path
 from datetime import datetime
@@ -15,7 +15,7 @@ from collections import Counter
 BASE_DIR = Path(os.environ.get("NEXUS_ROOT", Path(__file__).resolve().parents[1]))
 BACKEND_DIR = BASE_DIR / "backend"
 
-ARQUIVO_ZIP = BACKEND_DIR / "data" / "jo_latest.zip"
+ARQUIVO_ZIP = BACKEND_DIR / "data" / "jo_2026-12-02.zip"
 
 SALARIO_MINIMO = 15.00
 MODO_SIMULACAO = True

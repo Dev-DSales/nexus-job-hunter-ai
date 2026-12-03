@@ -3,8 +3,8 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import msvcrt
+import os
 import subprocess
 import sys
 from datetime import date, datetime, time as horario
@@ -21,9 +21,12 @@ HORARIO_TARDE = horario(15, 0)
 
 STEPS = [
     ("atualizar_feed", "atualizar_feed_h2a_diario.py", []),
+    ("atualizar_feed_h2b", "atualizar_feed_h2b_diario.py", []),
+    ("analisar_vagas_h2b", "analisar_vagas_h2b.py", []),
+    ("contatar_vagas_h2b", "agente_contatos_h2b.py", ["--enviar"]),
     ("monitorar_gmail", "monitorar_respostas_nexus.py", []),
-    ("processar_respostas", "processar_respostas_candidatura_nexus.py", []),
-    ("contatar_vagas", "agente_contatos_novos_nexus.py", []),
+    ("processar_respostas", "processar_respostas_candidatura_nexus.py", ["--enviar"]),
+    ("contatar_vagas", "agente_contatos_novos_nexus.py", ["--enviar"]),
 ]
 
 
@@ -76,10 +79,6 @@ def executar_rodada(hoje: str, periodo: str) -> int:
                 return 0
 
             caminho = BACKEND / script
-            argumentos_execucao = list(argumentos)
-            envio_automatico = os.environ.get("NEXUS_ENABLE_AUTOMATIC_EMAIL", "").strip().lower() in {"1", "true", "yes"}
-            if envio_automatico and nome in {"processar_respostas", "contatar_vagas"}:
-                argumentos_execucao.append("--enviar")
             if not caminho.is_file():
                 estado_rodada["status"] = "erro"
                 estado_rodada["etapa_com_erro"] = nome
@@ -89,9 +88,14 @@ def executar_rodada(hoje: str, periodo: str) -> int:
 
             log.write(f"\n--- Etapa: {nome} ---\n")
             log.flush()
+            args_exec = list(argumentos)
+            if "--enviar" in args_exec and os.environ.get("NEXUS_ENABLE_AUTOMATIC_EMAIL", "").strip().lower() not in {"true", "1", "yes"}:
+                args_exec = [arg for arg in args_exec if arg != "--enviar"]
+                log.write("Envio automatico desativado; etapa executada em modo de previa.\n")
             resultado = subprocess.run(
-                [sys.executable, str(caminho), *argumentos_execucao],
+                [sys.executable, str(caminho), *args_exec],
                 cwd=str(BACKEND), stdout=log, stderr=subprocess.STDOUT, check=False,
+                env={**os.environ, 'PYTHONIOENCODING': 'utf-8'},
             )
             if PAUSE_FLAG.exists():
                 estado_rodada["status"] = "pausado"
@@ -203,4 +207,3 @@ if __name__ == "__main__":
     except Exception as erro:
         print(f"ERRO NEXUS: {type(erro).__name__}: {erro}", file=sys.stderr)
         raise SystemExit(1)
-
