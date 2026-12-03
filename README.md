@@ -1,76 +1,112 @@
 # Nexus Job Hunter AI
 
-Agente local para organizar vagas sazonais H-2A dos Estados Unidos. O projeto atualiza o feed oficial, analisa requisitos e salários, prepara uma fila de contatos, acompanha respostas do Gmail e oferece controles de pausa e retomada para Windows.
+Agente local para organizar oportunidades de trabalho sazonal H-2A nos Estados Unidos. O projeto atualiza o feed público do Departamento do Trabalho dos EUA, compara requisitos e salários, prepara contatos, acompanha respostas autorizadas do Gmail e agenda rotinas no Windows.
 
-## O que faz
+[English version](README_EN.md)
 
-- Atualiza o feed diário de ordens H-2A.
-- Compara requisitos da vaga com um perfil configurado localmente.
-- Analisa a oferta salarial e estima a jornada mensal quando os dados estão disponíveis.
-- Prepara consultas por empregador e acompanha conversas autorizadas no Gmail.
-- Agenda rodadas diárias no Windows e oferece arquivos para pausar ou retomar.
+## Estado e escopo
 
-As análises são preliminares. O candidato deve confirmar salário, jornada, treinamento, condições da vaga e patrocínio H-2A diretamente com o empregador.
+Esta publicação contém os scripts operacionais selecionados para a versão local do Nexus. É uma ferramenta de linha de comando para Windows; não inclui uma interface web, serviço hospedado ou banco de vagas de demonstração. Os módulos antigos de API e os bancos locais não fazem parte deste pacote.
 
-## Segurança e privacidade
+## Componentes
 
-Este repositório público não contém credenciais OAuth, tokens Gmail, currículos, cartas, bancos de dados, feeds baixados, históricos de contato ou perfil pessoal. O `.gitignore` exclui esses arquivos locais. Não os adicione ao Git.
-
-O envio de e-mails fica em modo de prévia por padrão. As rodadas agendadas não enviam consultas ou candidaturas automaticamente, a menos que o proprietário configure `NEXUS_ENABLE_AUTOMATIC_EMAIL=true` no ambiente local. Revise destinatários, texto e anexos antes de ativar envios.
-
-O acesso Gmail requer credenciais OAuth próprias e consentimento do usuário. Não compartilhe `credentials.json`, `token.json` ou capturas que revelem códigos, tokens ou mensagens privadas.
+| Arquivo | Função |
+| --- | --- |
+| `backend/atualizar_feed_h2a_diario.py` | Baixa e valida o feed público H-2A. |
+| `backend/analisar_salarios_v7.py` | Analisa os dados salariais do feed. |
+| `backend/analisar_compatibilidade_v8.py` | Compara requisitos da vaga com um perfil local. |
+| `backend/fila_contato_nexus.py` | Produz um resumo das vagas priorizadas. |
+| `backend/agente_contatos_novos_nexus.py` | Mostra uma prévia; pode enviar consultas com currículo quando solicitado explicitamente. |
+| `backend/monitorar_respostas_nexus.py` | Consulta conversas acompanhadas no Gmail. |
+| `backend/processar_respostas_candidatura_nexus.py` | Classifica respostas; pode responder com documentos em casos configurados. |
+| `backend/executar_nexus_diario.py` | Coordena uma rodada, respeita pausa e registra resultados locais. |
+| `tools/configurar_tarefas_nexus.ps1` | Configura as rodadas da manhã e da tarde no Agendador do Windows. |
+| `PAUSAR_NEXUS.bat` / `RETOMAR_NEXUS.bat` | Pausa ou reativa as tarefas configuradas. |
 
 ## Requisitos
 
-- Windows 10/11 para as tarefas agendadas e controles `.bat`.
-- Python 3.11 ou superior.
-- Acesso à internet para baixar o feed e comunicar com o Gmail.
-- Projeto OAuth próprio do Google Cloud, se usar as funções do Gmail.
+- Windows 10/11 e Python 3.11 ou superior.
+- Internet para baixar o feed e, opcionalmente, usar o Gmail.
+- Para recursos Gmail: projeto OAuth próprio no Google Cloud e consentimento da conta usada.
 
-## Instalação básica
+## Instalação
 
-1. Clone este repositório em uma pasta local.
-2. Crie e ative um ambiente virtual Python.
+1. Clone o repositório e abra o PowerShell na pasta do projeto.
+2. Crie e ative um ambiente virtual:
+
+   ```powershell
+   py -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   ```
+
 3. Instale as dependências:
 
-   ```cmd
+   ```powershell
    python -m pip install -r requirements.txt
    ```
 
-4. Copie `backend/perfil_compatibilidade_nexus.json.example` para `backend/perfil_compatibilidade_nexus.json` e preencha o perfil local. O arquivo resultante é ignorado pelo Git.
-5. Baixe o feed:
+4. Crie seu perfil local a partir do exemplo:
 
-   ```cmd
-   python backend\atualizar_feed_h2a_diario.py
+   ```powershell
+   Copy-Item backend\perfil_compatibilidade_nexus.json.example backend\perfil_compatibilidade_nexus.json
    ```
 
-6. Gere uma prévia da fila de contatos:
+   Edite o novo arquivo com seus próprios critérios. Ele é ignorado pelo Git.
 
-   ```cmd
+5. Baixe o feed e gere uma prévia:
+
+   ```powershell
+   python backend\atualizar_feed_h2a_diario.py
    python backend\agente_contatos_novos_nexus.py --resumo
    ```
 
 ## Gmail e documentos
 
-Configure um cliente OAuth próprio no Google Cloud e salve o arquivo baixado como `backend/credentials.json`. Autorize a conta Gmail:
+O uso do Gmail é opcional. Crie suas próprias credenciais OAuth e salve o arquivo do cliente como `backend/credentials.json`. Depois, autorize a conta:
 
-```cmd
+```powershell
 python backend\autorizar_gmail_nexus.py
+python backend\verificar_acesso_gmail_nexus.py
 ```
 
-Defina localmente as variáveis `NEXUS_GMAIL_ACCOUNT`, `NEXUS_CANDIDATE_NAME` e, se necessário, `NEXUS_RESUME_PATH` e `NEXUS_RECOMMENDATION_LETTER_PATH`. Coloque os PDFs em uma pasta local ignorada pelo Git. Não use documentos de outra pessoa.
+Configure as variáveis de ambiente do Windows para sua conta, nome e documentos. Exemplo no PowerShell, substituindo os valores pelos seus:
 
-Para ver uma prévia de contatos, execute o agente sem `--enviar`. O modo de envio exige a opção explícita `--enviar`; as rodadas agendadas também permanecem em prévia por padrão. Só habilite envios automáticos depois de revisar os filtros, os textos, a conta e os documentos.
+```powershell
+[Environment]::SetEnvironmentVariable('NEXUS_GMAIL_ACCOUNT', 'seu-email@gmail.com', 'User')
+[Environment]::SetEnvironmentVariable('NEXUS_CANDIDATE_NAME', 'Seu nome', 'User')
+[Environment]::SetEnvironmentVariable('NEXUS_RESUME_PATH', 'C:\caminho\privado\resume_english.pdf', 'User')
+[Environment]::SetEnvironmentVariable('NEXUS_RECOMMENDATION_LETTER_PATH', 'C:\caminho\privado\recommendation_letter.pdf', 'User')
+```
 
-## Controles do Windows
+Feche e reabra o terminal depois de configurar essas variáveis. Mantenha PDFs, `credentials.json`, `token.json` e o perfil personalizado fora do Git.
 
-Os arquivos `PAUSAR_NEXUS.bat` e `RETOMAR_NEXUS.bat` controlam as tarefas agendadas `NexusJobHunter_Rodada_Manha` e `NexusJobHunter_Rodada_Tarde`. Para configurar as tarefas, execute o PowerShell como usuário normal e rode `tools\configurar_tarefas_nexus.ps1`. O Windows precisa manter uma sessão conectada; tarefas interativas não iniciam depois de um desligamento completo.
+## Prévia e envios
 
-## Limites
+O comportamento inicial é de prévia. Para ver a fila sem enviar mensagens:
 
-O Nexus não substitui aconselhamento jurídico ou migratório, não garante contratação e não deve enviar candidaturas sem revisão e autorização do proprietário da conta. Confira os requisitos e a elegibilidade com o empregador e com fontes oficiais.
+```powershell
+python backend\agente_contatos_novos_nexus.py --resumo
+```
+
+O envio manual exige `--enviar`. As rotinas agendadas também ficam em prévia por padrão. Elas só podem enviar automaticamente quando `NEXUS_ENABLE_AUTOMATIC_EMAIL` estiver definido como `true` no ambiente do Windows. Revise a conta, os filtros, os destinatários e os documentos antes de habilitar essa opção. O Nexus remove duplicatas usando o estado local, que não deve ser apagado enquanto houver contatos registrados.
+
+## Rotinas do Windows
+
+Abra o PowerShell como usuário normal na pasta do projeto e execute:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\tools\configurar_tarefas_nexus.ps1
+```
+
+O configurador agenda rodadas às 09:00 e 15:00 e permite despertar o computador da suspensão/hibernação. A sessão do Windows precisa continuar conectada; após desligamento completo, as tarefas interativas não executam. Use `PAUSAR_NEXUS.bat` para interromper e `RETOMAR_NEXUS.bat` para reativar.
+
+## Privacidade e limites
+
+Este repositório não contém credenciais OAuth, tokens Gmail, currículo, carta, banco de dados, cópias do feed, histórico de contatos ou perfil pessoal. O `.gitignore` bloqueia esses arquivos locais; confira qualquer arquivo novo antes de publicar.
+
+As análises são preliminares e dependem dos campos publicados no feed. Confirme com o empregador salário, jornada, treinamento, condições, habilitação e patrocínio H-2A. O projeto não garante emprego nem substitui aconselhamento jurídico ou migratório. O Nexus não possui interface web nem roda em nuvem neste pacote.
 
 ## Licença
 
-Este repositório ainda não declara uma licença de reutilização. A publicação pública permite visualizar o código no GitHub; os direitos padrão continuam reservados ao titular.
+O repositório ainda não tem uma licença de reutilização. Uma licença só será incluída após decisão do titular.
 
