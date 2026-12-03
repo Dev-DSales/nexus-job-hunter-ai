@@ -108,6 +108,6 @@ Analyses are preliminary and depend on fields in the public feed. Confirm pay, h
 
 ## License
 
-This repository has no reuse license yet. A license will be added only after the owner chooses one.
+This project is licensed under the MIT License. See [LICENSE](LICENSE). It permits use, copying, modification, distribution, and sale, provided the copyright notice and license text are retained. The software is provided without warranty.
 
 
