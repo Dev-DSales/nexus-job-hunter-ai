@@ -1,6 +1,6 @@
-# Nexus Job Hunter AI
+# Nexus Job Hunter AI 2.0
 
-Assistente local para pesquisar e organizar oportunidades sazonais H-2A e H-2B, analisar requisitos e salários, acompanhar respostas do Gmail e revisar candidaturas no painel local. O projeto não oferece emprego, visto ou aconselhamento jurídico.
+**Versão 2.0** — Assistente local para acompanhar oportunidades sazonais H-2A e H-2B. Atualiza feeds públicos, organiza vagas por categoria, avalia requisitos e salários, registra o andamento diário no painel e ajuda a preparar candidaturas. A integração com Gmail é configurada pelo próprio usuário; contatos ficam em prévia por padrão e qualquer envio exige configuração e revisão. O projeto não oferece emprego, visto ou aconselhamento jurídico.
 
 ## Componentes
 

@@ -1,6 +1,6 @@
-# Nexus Job Hunter AI
+# Nexus Job Hunter AI 2.0
 
-A local assistant for organizing seasonal H-2A and H-2B jobs, reviewing job requirements and wages, tracking Gmail replies, and preparing applications in a local dashboard. The project does not provide a job, visa, or legal advice.
+**Version 2.0** — A local assistant for tracking seasonal H-2A and H-2B opportunities. It refreshes public feeds, organizes jobs by category, reviews requirements and wages, records daily progress in a dashboard, and helps prepare applications. The user configures Gmail integration; contact runs default to preview, and sending requires configuration and review. The project does not provide a job, visa, or legal advice.
 
 ## Components
 

@@ -15,7 +15,6 @@ import zipfile
 from pathlib import Path
 from typing import Any
 
-CASE_PASSO_54 = "JO-A-300-26335-395944"
 ROOT = Path(os.environ.get("NEXUS_ROOT", Path(__file__).resolve().parents[1]))
 FEED = ROOT / "backend" / "data" / "jo_2026-12-02.zip"
 
