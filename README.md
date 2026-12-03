@@ -108,5 +108,5 @@ As análises são preliminares e dependem dos campos publicados no feed. Confirm
 
 ## Licença
 
-O repositório ainda não tem uma licença de reutilização. Uma licença só será incluída após decisão do titular.
+Este projeto está sob a licença MIT. Consulte o arquivo [LICENSE](LICENSE). Ela permite uso, cópia, modificação, distribuição e venda, desde que o aviso de copyright e o texto da licença sejam mantidos. O software é fornecido sem garantia.
 
